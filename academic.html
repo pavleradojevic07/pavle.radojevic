@@ -766,6 +766,52 @@
 
             <h2 id="courses" style="font-family:var(--font-display); font-size:2rem; margin-bottom:1.5rem;">Courses</h2>
 
+            <div class="courses-accordion" style="margin-bottom:1rem;">
+                <button class="courses-accordion-toggle" type="button" aria-expanded="true" aria-controls="primorskaCourses">
+                    <span>Currently attending - FAMNIT, University of Primorska (2026–present)</span>
+                    <span class="accordion-chevron" aria-hidden="true">▾</span>
+                </button>
+                <div id="primorskaCourses" class="courses-accordion-panel">
+                    <div class="courses-grid" style="margin-top:1rem;">
+                <div class="course-card">
+                    <div class="course-name">📈 Analysis I (Foundations of Analysis)</div>
+                    <span class="course-status status-ongoing">Currently attending</span>
+                    <div class="course-summary">This course builds the rigorous foundation of calculus. Students study the number systems from natural to complex numbers, sequences and series with their convergence criteria, and limits and continuity of functions of a real variable. Key results include the Cauchy condition and the Bolzano-Weierstrass theorem.</div>
+                </div>
+                <div class="course-card">
+                    <div class="course-name">∫ Analysis II (Infinitesimal Calculus)</div>
+                    <span class="course-status status-ongoing">Currently attending</span>
+                    <div class="course-summary">This course covers differentiation and integration in a rigorous way. Topics include mean value theorems, L'Hôpital's rule, Taylor's formula, local extrema, definite and improper integrals, and numerical integration. It also introduces sequences and series of functions, power series and Taylor series.</div>
+                </div>
+                <div class="course-card">
+                    <div class="course-name">🧩 Discrete Mathematics II (Combinatorics)</div>
+                    <span class="course-status status-ongoing">Currently attending</span>
+                    <div class="course-summary">This course is about the art of counting. Students learn the pigeonhole principle, permutations and combinations, binomial coefficients, inclusion-exclusion, recurrence relations such as the Fibonacci numbers, and Stirling numbers. It also introduces graph theory, including trees, Eulerian and Hamiltonian graphs, colorings and planar graphs.</div>
+                </div>
+                <div class="course-card">
+                    <div class="course-name">🇬🇧 Mathematical Topics in English I</div>
+                    <span class="course-status status-ongoing">Currently attending</span>
+                    <div class="course-summary">This course teaches classical and current mathematical topics entirely in English. Topics may include algebra, analysis, discrete mathematics, financial mathematics, cryptography, linear programming and statistics, helping students read and discuss mathematics fluently in English.</div>
+                </div>
+                <div class="course-card">
+                    <div class="course-name">☕ Computer Science I (Java)</div>
+                    <span class="course-status status-ongoing">Currently attending</span>
+                    <div class="course-summary">This course introduces programming using Java. Students learn variables, control structures, functions, arrays and strings, then move on to data structures such as linked lists, stacks, queues and trees. It also covers algorithms, recursion, debugging and the basics of classes and objects.</div>
+                </div>
+                <div class="course-card">
+                    <div class="course-name">🐧 Computer Practicum (Linux, C, Java)</div>
+                    <span class="course-status status-ongoing">Currently attending</span>
+                    <div class="course-summary">This course gives a practical foundation in how computers work. It covers computer hardware and operating systems, the Linux command line (BASH), programming in the C language, and object-oriented programming in Java.</div>
+                </div>
+                <div class="course-card">
+                    <div class="course-name">📝 Mathematical Practicum I (TeX/LaTeX)</div>
+                    <span class="course-status status-ongoing">Currently attending</span>
+                    <div class="course-summary">This course teaches the practical tools mathematicians use every day. Students learn to typeset documents in TeX and LaTeX, and also work with presentation software, spreadsheets, text editors and image and PDF formats.</div>
+                </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="courses-accordion">
                 <button class="courses-accordion-toggle" type="button" aria-expanded="false" aria-controls="belgradeCourses">
                     <span>Completed - Faculty of Mathematics, University of Belgrade (2025–2026)</span>
@@ -940,16 +986,15 @@
             });
         });
 
-        // Completed-courses accordion (Belgrade)
-        const coursesToggle = document.querySelector('.courses-accordion-toggle');
-        if (coursesToggle) {
+        // Course accordions (Primorska + Belgrade)
+        document.querySelectorAll('.courses-accordion-toggle').forEach(coursesToggle => {
             coursesToggle.addEventListener('click', () => {
                 const panel = document.getElementById(coursesToggle.getAttribute('aria-controls'));
                 const open = coursesToggle.getAttribute('aria-expanded') === 'true';
                 coursesToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
                 if (panel) panel.hidden = open;
             });
-        }
+        });
     </script>
 <script>
 (function () {
