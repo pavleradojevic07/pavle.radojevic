@@ -375,6 +375,48 @@
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: var(--bg); }
         ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        /* ── Season stats (live from KZS) ── */
+        .stats-intro { color: var(--text-secondary); font-size: 0.92rem; max-width: 70ch; margin-bottom: 1.4rem; }
+        .stats-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; align-items: start; }
+        @media (min-width: 1000px) { .stats-grid { grid-template-columns: 1fr 1fr; } }
+        .stats-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.3rem 1.4rem 1.1rem; min-width: 0; }
+        .stats-card h3 { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.25; }
+        .stats-league { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.15rem; }
+        .stats-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+        .stats-tab { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); border-radius: 20px; padding: 0.35rem 1rem; font: inherit; font-size: 0.85rem; cursor: pointer; transition: border-color var(--transition), color var(--transition), background var(--transition); }
+        .stats-tab:hover { border-color: var(--accent-basketball); color: var(--text); }
+        .stats-tab[aria-selected="true"] { border-color: var(--accent-basketball); color: var(--text); background: color-mix(in srgb, var(--accent-basketball) 14%, transparent); }
+        .stats-summary { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin: 1rem 0 0.4rem; }
+        .stats-summary .sv { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--accent-basketball); line-height: 1.15; }
+        .stats-summary .sl { font-size: 0.75rem; color: var(--text-muted); }
+        .stats-chart { position: relative; }
+        .stats-chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+        .sc-grid { stroke: var(--border); stroke-width: 1; }
+        .sc-axis { fill: var(--text-muted); font-size: 11px; font-family: var(--font-sans); }
+        .sc-line { fill: none; stroke: var(--accent-basketball); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+        .sc-area { fill: var(--accent-basketball); opacity: 0.1; }
+        .sc-avg { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 4 4; }
+        .sc-dot { fill: var(--bg-card); stroke: var(--accent-basketball); stroke-width: 2; }
+        .sc-dot.on { fill: var(--accent-basketball); }
+        .stat-tip { position: absolute; pointer-events: none; z-index: 5; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0.65rem; font-size: 0.8rem; line-height: 1.4; box-shadow: var(--shadow); white-space: nowrap; opacity: 0; transition: opacity 0.12s; }
+        .stat-tip.show { opacity: 1; }
+        .stat-tip strong { display: block; font-weight: 600; }
+        .stat-tip span { color: var(--text-secondary); }
+        .stats-msg { color: var(--text-secondary); font-size: 0.9rem; padding: 1.2rem 0 0.6rem; }
+        .stats-msg a { color: var(--accent-basketball); }
+        .stats-foot { margin-top: 0.8rem; font-size: 0.78rem; color: var(--text-muted); }
+        .stats-foot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+        .stats-table-wrap { margin-top: 0.7rem; }
+        .stats-table-wrap summary { cursor: pointer; font-size: 0.82rem; color: var(--text-secondary); }
+        .stats-table-scroll { overflow-x: auto; margin-top: 0.6rem; }
+        .stats-table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 320px; }
+        .stats-table-wrap th, .stats-table-wrap td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--border); }
+        .stats-table-wrap th { color: var(--text-muted); font-weight: 600; font-size: 0.75rem; }
+        .stats-table-wrap td.num, .stats-table-wrap th.num { text-align: right; font-variant-numeric: tabular-nums; }
+        @media (prefers-reduced-motion: no-preference) {
+            .sc-line.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: scDraw 0.9s ease forwards; }
+            @keyframes scDraw { to { stroke-dashoffset: 0; } }
+        }
         /* Profile photo theme switching */
         /* Selectors must be at least as specific as ".profile-photo-wrap img" (which sets display:block),
            otherwise the hidden image still renders and peeks out below the visible one. */
@@ -574,6 +616,34 @@
     </div>
 </div>
 
+            <!-- Season Stats (live from KZS via the Cloudflare Worker) -->
+            <h2 id="season-stats" style="margin-top:3.5rem; font-family:var(--font-display); font-size:2rem; margin-bottom:0.6rem;">Season Stats</h2>
+            <p class="stats-intro">Game-by-game numbers, pulled automatically from the Basketball Federation of Slovenia (KZS) and refreshed every few minutes.</p>
+            <div class="stats-grid" id="statsGrid">
+                <article class="stats-card" id="statsSenior" aria-labelledby="statsSeniorTitle" aria-busy="true">
+                    <h3 id="statsSeniorTitle">Senior team</h3>
+                    <div class="stats-league">2. SKL &ndash; Redni del</div>
+                    <div class="stats-tabs" role="tablist" aria-label="Senior team statistic">
+                        <button type="button" class="stats-tab" role="tab" data-key="pts" aria-selected="true" tabindex="0">Points</button>
+                        <button type="button" class="stats-tab" role="tab" data-key="reb" aria-selected="false" tabindex="-1">Rebounds</button>
+                        <button type="button" class="stats-tab" role="tab" data-key="ast" aria-selected="false" tabindex="-1">Assists</button>
+                    </div>
+                    <div class="stats-summary" hidden></div>
+                    <div class="stats-chart" role="tabpanel"></div>
+                    <div class="stats-msg">Loading stats&hellip; <a href="https://www.kzs.si/igralec/108821?tab=tekme" target="_blank" rel="noopener">Open the KZS game log</a></div>
+                    <div class="stats-table-wrap" hidden></div>
+                </article>
+                <article class="stats-card" id="statsU20" aria-labelledby="statsU20Title" aria-busy="true">
+                    <h3 id="statsU20Title">U20 team</h3>
+                    <div class="stats-league">1.B SKL &ndash; 1. del and 2. del</div>
+                    <div class="stats-summary" hidden></div>
+                    <div class="stats-chart"></div>
+                    <div class="stats-msg">Loading stats&hellip; <a href="https://www.kzs.si/igralec/108821?tab=tekme" target="_blank" rel="noopener">Open the KZS game log</a></div>
+                    <div class="stats-table-wrap" hidden></div>
+                </article>
+            </div>
+            <p class="stats-foot" id="statsFoot">Source: <a href="https://www.kzs.si/igralec/108821?tab=tekme" target="_blank" rel="noopener">KZS</a>.</p>
+
             <!-- Highlights & Statistics -->
             <h2 id="highlights" style="margin-top:3.5rem; font-family:var(--font-display); font-size:2rem; margin-bottom:1rem;">Highlights & Statistics</h2>
             <div class="video-embed">
@@ -683,6 +753,238 @@
             var ageEl = document.getElementById('ageValue');
             if (ageEl) ageEl.textContent = age;
         })();
+    </script>
+    <script>
+    // Season stats: fetches game-by-game numbers from the site's Cloudflare Worker (which reads KZS) and draws line charts.
+    (function () {
+        'use strict';
+        var API = 'https://visitor-tracker.pavle-radojevic3.workers.dev/kzs-stats.json';
+        var PROFILE = 'https://www.kzs.si/igralec/108821?tab=tekme';
+        var NS = 'http://www.w3.org/2000/svg';
+        var SERIES = { pts: 'Points', reb: 'Rebounds', ast: 'Assists' };
+        var cards = {
+            senior: { el: document.getElementById('statsSenior'), key: 'pts', games: [], cols: ['pts', 'reb', 'ast'] },
+            u20: { el: document.getElementById('statsU20'), key: 'pts', games: [], cols: ['pts'] }
+        };
+        if (!cards.senior.el || !cards.u20.el) return;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var tries = 0;
+
+        function q(card, sel) { return card.el.querySelector(sel); }
+        function svgEl(name, attrs, parent) {
+            var n = document.createElementNS(NS, name);
+            for (var k in attrs) n.setAttribute(k, attrs[k]);
+            if (parent) parent.appendChild(n);
+            return n;
+        }
+        function htmlEl(name, text, cls, parent) {
+            var n = document.createElement(name);
+            if (text !== undefined && text !== null) n.textContent = text;
+            if (cls) n.className = cls;
+            if (parent) parent.appendChild(n);
+            return n;
+        }
+        function shortDate(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.getDate() + '.' + (d.getMonth() + 1) + '.'; }
+        function longDate(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+        function result(g) { return g.win === null || g.win === undefined || g.pf === null ? '' : (g.win ? 'W ' : 'L ') + g.pf + '\u2013' + g.pa; }
+        function venue(g) { return g.home === false ? '@' : 'vs'; }
+        function mean(vals) { return vals.reduce(function (a, b) { return a + b; }, 0) / vals.length; }
+        function values(card) { return card.games.map(function (g) { return Number(g[card.key]) || 0; }); }
+
+        function drawChart(card, animate) {
+            var host = q(card, '.stats-chart');
+            host.textContent = '';
+            if (!card.games.length) return;
+            var games = card.games, vals = values(card), n = games.length;
+            var w = Math.max(host.clientWidth, 240), h = w < 460 ? 210 : 250;
+            var m = { l: 32, r: 12, t: 18, b: 28 }, iw = w - m.l - m.r, ih = h - m.t - m.b, pad = 10;
+            var max = Math.max.apply(null, vals.concat([1]));
+            var step = max <= 5 ? 1 : max <= 10 ? 2 : max <= 20 ? 5 : max <= 50 ? 10 : 20;
+            var top = Math.ceil(max / step) * step;
+            if (top / step < 2) top = step * 2;
+            var average = mean(vals);
+            function X(i) { return n === 1 ? m.l + iw / 2 : m.l + pad + (iw - 2 * pad) * i / (n - 1); }
+            function Y(v) { return m.t + ih - ih * v / top; }
+
+            var name = SERIES[card.key].toLowerCase();
+            var svg = svgEl('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, role: 'img',
+                'aria-label': SERIES[card.key] + ' per game over ' + n + (n === 1 ? ' game' : ' games') + ': average ' + average.toFixed(1) + ', best ' + Math.max.apply(null, vals) + '. A table with every game is below the chart.' }, host);
+
+            for (var t = 0; t <= top; t += step) {
+                svgEl('line', { class: 'sc-grid', x1: m.l, x2: w - m.r, y1: Y(t), y2: Y(t) }, svg);
+                var yl = svgEl('text', { class: 'sc-axis', x: m.l - 8, y: Y(t) + 4, 'text-anchor': 'end' }, svg);
+                yl.textContent = t;
+            }
+            var maxLabels = Math.max(2, Math.floor(iw / 56)), every = Math.max(1, Math.ceil(n / maxLabels));
+            for (var i = 0; i < n; i++) {
+                if (i % every !== 0 && i !== n - 1) continue;
+                if (i !== n - 1 && n - 1 - i < every * 0.6) continue;
+                var xl = svgEl('text', { class: 'sc-axis', x: X(i), y: h - 8, 'text-anchor': n === 1 ? 'middle' : (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') }, svg);
+                xl.textContent = shortDate(games[i].date);
+            }
+            svgEl('line', { class: 'sc-avg', x1: m.l, x2: w - m.r, y1: Y(average), y2: Y(average) }, svg);
+            var al = svgEl('text', { class: 'sc-axis', x: w - m.r, y: Y(average) - 5, 'text-anchor': 'end' }, svg);
+            al.textContent = 'avg ' + average.toFixed(1);
+
+            var d = vals.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(' ');
+            if (n > 1) {
+                svgEl('path', { class: 'sc-area', d: d + ' L' + X(n - 1).toFixed(1) + ' ' + Y(0) + ' L' + X(0).toFixed(1) + ' ' + Y(0) + ' Z' }, svg);
+                svgEl('path', { class: 'sc-line' + (animate && !reduce ? ' draw' : ''), d: d, pathLength: 1 }, svg);
+            }
+            var dots = vals.map(function (v, i) { return svgEl('circle', { class: 'sc-dot', cx: X(i), cy: Y(v), r: 4, 'aria-hidden': 'true' }, svg); });
+
+            var tip = htmlEl('div', null, 'stat-tip', host);
+            tip.setAttribute('aria-hidden', 'true');
+            var active = -1;
+            function show(i) {
+                if (i === active) return;
+                if (active > -1) dots[active].classList.remove('on');
+                active = i;
+                dots[i].classList.add('on');
+                var g = games[i];
+                tip.textContent = '';
+                htmlEl('strong', longDate(g.date) + ' \u00b7 ' + venue(g) + ' ' + g.opp, null, tip);
+                htmlEl('span', vals[i] + ' ' + name + (result(g) ? ' \u00b7 ' + result(g) : ''), null, tip);
+                var tw = tip.offsetWidth, tx = X(i) + 12;
+                if (tx + tw > w) tx = X(i) - tw - 12;
+                tip.style.left = Math.max(0, tx) + 'px';
+                tip.style.top = Math.max(0, Y(vals[i]) - tip.offsetHeight - 10) + 'px';
+                tip.classList.add('show');
+            }
+            function hide() { if (active > -1) dots[active].classList.remove('on'); active = -1; tip.classList.remove('show'); }
+            function nearest(e) {
+                var x = e.clientX - svg.getBoundingClientRect().left, best = 0, bd = Infinity;
+                for (var i = 0; i < n; i++) { var dd = Math.abs(X(i) - x); if (dd < bd) { bd = dd; best = i; } }
+                show(best);
+            }
+            svg.addEventListener('pointermove', nearest);
+            svg.addEventListener('pointerdown', nearest);
+            svg.addEventListener('pointerleave', hide);
+        }
+
+        function renderSummary(card) {
+            var box = q(card, '.stats-summary'), vals = values(card);
+            box.textContent = '';
+            [[mean(vals).toFixed(1), 'Average'], [Math.max.apply(null, vals), 'Best game'], [vals.length, vals.length === 1 ? 'Game' : 'Games']].forEach(function (p) {
+                var c = htmlEl('div', null, null, box);
+                htmlEl('div', p[0], 'sv', c);
+                htmlEl('div', p[1], 'sl', c);
+            });
+            box.hidden = false;
+        }
+
+        function renderTable(card) {
+            var wrap = q(card, '.stats-table-wrap');
+            wrap.textContent = '';
+            var det = htmlEl('details', null, null, wrap);
+            htmlEl('summary', 'View every game as a table', null, det);
+            var scroll = htmlEl('div', null, 'stats-table-scroll', det);
+            var table = htmlEl('table', null, null, scroll);
+            var hr = htmlEl('tr', null, null, htmlEl('thead', null, null, table));
+            ['Date', 'Game', 'Result'].forEach(function (c) { htmlEl('th', c, null, hr); });
+            card.cols.forEach(function (c) { var th = htmlEl('th', c.toUpperCase(), 'num', hr); th.title = SERIES[c]; });
+            var body = htmlEl('tbody', null, null, table);
+            card.games.forEach(function (g) {
+                var tr = htmlEl('tr', null, null, body);
+                htmlEl('td', longDate(g.date), null, tr);
+                htmlEl('td', venue(g) + ' ' + g.opp, null, tr);
+                htmlEl('td', result(g) || '\u2013', null, tr);
+                card.cols.forEach(function (c) { htmlEl('td', g[c], 'num', tr); });
+            });
+            wrap.hidden = false;
+        }
+
+        function showMessage(card, text) {
+            var tabsEl = q(card, '.stats-tabs');
+            if (tabsEl) tabsEl.hidden = true;
+            var msg = q(card, '.stats-msg');
+            msg.textContent = text + ' ';
+            var a = htmlEl('a', 'Open the KZS game log', null, msg);
+            a.href = PROFILE; a.target = '_blank'; a.rel = 'noopener';
+            msg.hidden = false;
+        }
+
+        function renderCard(card, group) {
+            card.el.removeAttribute('aria-busy');
+            var msg = q(card, '.stats-msg');
+            if (!group || !group.games || !group.games.length) {
+                card.games = [];
+                q(card, '.stats-chart').textContent = '';
+                q(card, '.stats-summary').hidden = true;
+                q(card, '.stats-table-wrap').hidden = true;
+                showMessage(card, group && group.found === false ? 'No games found for this season yet.' : 'No games played yet this season.');
+                return;
+            }
+            card.games = group.games;
+            var tabsEl = q(card, '.stats-tabs');
+            if (tabsEl) tabsEl.hidden = false;
+            msg.hidden = true;
+            renderSummary(card);
+            drawChart(card, true);
+            renderTable(card);
+        }
+
+        function apply(data) {
+            renderCard(cards.senior, data.groups && data.groups.senior);
+            renderCard(cards.u20, data.groups && data.groups.u20);
+            var foot = document.getElementById('statsFoot');
+            foot.textContent = '';
+            foot.appendChild(document.createTextNode('Season ' + data.season + ' \u00b7 Source: '));
+            var a = htmlEl('a', 'KZS', null, foot);
+            a.href = PROFILE; a.target = '_blank'; a.rel = 'noopener';
+            var up = new Date(data.updatedAt);
+            if (!isNaN(up)) foot.appendChild(document.createTextNode(' \u00b7 Updated ' + up.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })));
+            if (data.partial) foot.appendChild(document.createTextNode(' \u00b7 Still loading older games\u2026'));
+        }
+
+        function fail() {
+            [cards.senior, cards.u20].forEach(function (card) {
+                card.el.removeAttribute('aria-busy');
+                showMessage(card, 'Stats could not be loaded right now.');
+            });
+        }
+
+        function load() {
+            var ctl = window.AbortController ? new AbortController() : null;
+            var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+            fetch(API, ctl ? { signal: ctl.signal } : {})
+                .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+                .then(function (data) {
+                    clearTimeout(timer);
+                    apply(data);
+                    if (data.partial && tries++ < 3) setTimeout(load, 20000);
+                })
+                .catch(function () { clearTimeout(timer); fail(); });
+        }
+
+        // Senior tabs (click + arrow keys)
+        var tabs = Array.prototype.slice.call(cards.senior.el.querySelectorAll('.stats-tab'));
+        function selectTab(tab, focus) {
+            tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+            cards.senior.key = tab.getAttribute('data-key');
+            if (cards.senior.games.length) { renderSummary(cards.senior); drawChart(cards.senior, true); }
+            if (focus) tab.focus();
+        }
+        tabs.forEach(function (tab, i) {
+            tab.addEventListener('click', function () { selectTab(tab, false); });
+            tab.addEventListener('keydown', function (e) {
+                var k = e.key, to = null;
+                if (k === 'ArrowRight') to = tabs[(i + 1) % tabs.length];
+                else if (k === 'ArrowLeft') to = tabs[(i - 1 + tabs.length) % tabs.length];
+                else if (k === 'Home') to = tabs[0];
+                else if (k === 'End') to = tabs[tabs.length - 1];
+                if (to) { e.preventDefault(); selectTab(to, true); }
+            });
+        });
+
+        // Redraw on width changes (no animation)
+        var rid = 0;
+        function redraw() { cancelAnimationFrame(rid); rid = requestAnimationFrame(function () { [cards.senior, cards.u20].forEach(function (c) { if (c.games.length) drawChart(c, false); }); }); }
+        if (window.ResizeObserver) { var ro = new ResizeObserver(redraw); ro.observe(document.getElementById('statsGrid')); }
+        else window.addEventListener('resize', redraw);
+
+        load();
+    })();
     </script>
 </body>
 </html>

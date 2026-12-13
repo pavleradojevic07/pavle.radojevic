@@ -151,7 +151,7 @@
     <main class="page-content" id="main-content" tabindex="-1">
         <section class="section">
             <h1 class="section-title">Privacy Policy</h1>
-            <p class="updated-note">Last updated: November 7, 2026 · Applies to pavleradojevic07.github.io/pavle.radojevic</p>
+            <p class="updated-note">Last updated: December 13, 2026 · Applies to pavleradojevic07.github.io/pavle.radojevic</p>
 
             <div class="legal-content">
                 <h2>1. Who runs this site</h2>
@@ -182,7 +182,8 @@
                 <h2>6. Who this data passes through</h2>
                 <p>No visitor data is sold to anyone. A few outside services are involved in simply running the site, and each may process a visitor's IP address as an unavoidable part of how the web works:</p>
                 <ul>
-                    <li><strong>Cloudflare</strong> - hosts the Worker that receives analytics events and supplies the aggregate statistics shown on the Visitors page. That page contacts the Worker whenever it is opened, whatever your cookie choice, so Cloudflare sees your IP address for that request like any other web request</li>
+                    <li><strong>Cloudflare</strong> - hosts the Worker that receives analytics events and supplies the aggregate statistics shown on the Visitors page. The Visitors page contacts the Worker whenever it is opened, and the Basketball page does the same to load the season stats chart, whatever your cookie choice, so Cloudflare sees your IP address for those requests like any other web request. Those stats requests are not logged or stored with any visitor information</li>
+                    <li><strong>Basketball Federation of Slovenia (KZS)</strong> - the source of the game statistics on the Basketball page. The Worker fetches them from KZS on its own servers and caches them, so your browser and IP address are not sent to KZS</li>
                     <li><strong>GitHub Pages</strong> - hosts the website files themselves</li>
                     <li><strong>YouTube (youtube-nocookie.com)</strong> - only if you press play on the highlight video on the Basketball page. Nothing is requested from YouTube before that click. Once the video plays, YouTube/Google receive your IP address and may store data in your browser, under their own privacy policy</li>
                     <li><strong>Esri / OpenStreetMap</strong> - supplies the map tiles on the Visitors page</li>
