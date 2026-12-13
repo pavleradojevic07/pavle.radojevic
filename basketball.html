@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-    
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Basketball — Pavle Radojević</title>
@@ -19,8 +17,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://pavleradojevic07.github.io/pavle.radojevic/images/og-image.png">
     <link rel="stylesheet" href="fonts/fonts.css">
-    <!-- Self-host this file for privacy (see note below) -->
-<script src="assets/chart.umd.min.js" defer></script>
+    <!-- Chart.js is self-hosted to keep the cookie policy accurate (no CDN request) -->
+    <script src="assets/chart.umd.min.js" defer></script>
     <script>
         (function() {
             var theme = document.cookie.replace(/(?:(?:^|.*;\s*)theme\s*\=\s*([^;]*).*$)|^.*$/, "$1") || 'dark';
@@ -102,7 +100,7 @@
 
         /* Logo image switching */
         .logo-dark, .logo-light {
-            height: 36px;              /* adjust to your logo size */
+            height: 36px;
             display: block;
         }
         .logo-light { display: none; }
@@ -377,75 +375,89 @@
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: var(--bg); }
         ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
         /* Profile photo theme switching */
-        /* Selectors must be at least as specific as ".profile-photo-wrap img" (which sets display:block),
-           otherwise the hidden image still renders and peeks out below the visible one. */
         .profile-photo-wrap img.img-light { display: none; }
         [data-theme="light"] .profile-photo-wrap img.img-dark { display: none; }
         [data-theme="light"] .profile-photo-wrap img.img-light { display: block; }
+
         /* ── KZS live stats charts ── */
-.stats-charts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1rem;
-}
-.stats-chart-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.4rem;
-    box-shadow: var(--shadow);
-    transition: border-color var(--transition);
-}
-.stats-chart-card:hover { border-color: var(--accent-basketball); }
-.stats-chart-card h3 {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    margin-bottom: 0.2rem;
-}
-.stats-chart-sub {
-    color: var(--text-muted);
-    font-size: 0.82rem;
-    margin-bottom: 0.8rem;
-}
-.stats-chart-avg {
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
-    font-family: var(--font-mono);
-}
-.stats-chart-avg strong { color: var(--accent-gold); font-weight: 600; }
-.chart-container {
-    position: relative;
-    height: 300px;
-}
-.chart-loading,
-.chart-empty {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--text-muted); font-size: 0.88rem;
-    background: var(--bg-card);
-    border-radius: var(--radius-sm);
-}
-.chart-loading[hidden], .chart-empty[hidden] { display: none; }
-.chart-loading::before {
-    content: '';
-    width: 16px; height: 16px;
-    border: 2px solid var(--border);
-    border-top-color: var(--accent-basketball);
-    border-radius: 50%;
-    animation: kzsSpin 0.8s linear infinite;
-    margin-right: 0.6rem;
-}
-@keyframes kzsSpin { to { transform: rotate(360deg); } }
-.chart-status {
-    color: var(--text-muted);
-    font-size: 0.78rem;
-    margin-top: 0.6rem;
-    min-height: 1.1em;
-}
-.chart-status[hidden] { display: none; }
+        .stats-charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .stats-chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.4rem;
+            box-shadow: var(--shadow);
+            transition: border-color var(--transition);
+        }
+        .stats-chart-card:hover { border-color: var(--accent-basketball); }
+        .stats-chart-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            margin-bottom: 0.2rem;
+        }
+        .stats-chart-sub {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            margin-bottom: 0.8rem;
+        }
+        .stats-chart-avg {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-family: var(--font-mono);
+            min-height: 1.2em;
+        }
+        .stats-chart-avg strong { color: var(--accent-gold); font-weight: 600; }
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+        .chart-loading,
+        .chart-empty,
+        .chart-error {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            gap: 0.6rem;
+            color: var(--text-muted); font-size: 0.88rem;
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            padding: 0 1.5rem;
+        }
+        .chart-loading[hidden],
+        .chart-empty[hidden],
+        .chart-error[hidden] { display: none; }
+        .chart-loading::before {
+            content: '';
+            width: 16px; height: 16px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent-basketball);
+            border-radius: 50%;
+            animation: kzsSpin 0.8s linear infinite;
+            flex-shrink: 0;
+        }
+        .chart-error {
+            border: 1px dashed var(--border);
+            color: var(--text-secondary);
+        }
+        @keyframes kzsSpin { to { transform: rotate(360deg); } }
+        .chart-status {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            margin-top: 0.6rem;
+            min-height: 1.1em;
+        }
+        .chart-status[hidden] { display: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .chart-loading::before { animation: none; }
+        }
     </style>
     <link rel="stylesheet" href="assets/site.css">
     <link rel="stylesheet" href="assets/modern.css">
@@ -638,33 +650,35 @@
         <div class="ach-detail" style="margin-top:0.4rem;">vs Óbudai Egyetem | 25 Mar 2025</div>
     </div>
 </div>
-<!-- Game-by-Game Stats (live from KZS) -->
-<h2 id="season-stats" style="margin-top:3.5rem; font-family:var(--font-display); font-size:2rem; margin-bottom:0.5rem;">Season Stats</h2>
-<p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">
-    Live per-game numbers pulled from the official KZS league API.
-</p>
-<div class="stats-charts">
-    <div class="stats-chart-card">
-        <h3>2. SKL – Redni del (Senior)</h3>
-        <div class="stats-chart-sub">Points · Rebounds · Assists, per game</div>
-        <div class="stats-chart-avg" id="seniorAvg"></div>
-        <div class="chart-container">
-            <canvas id="seniorChart" role="img" aria-label="Senior per-game points, rebounds and assists"></canvas>
-            <div class="chart-loading" id="seniorLoading">Loading stats…</div>
-        </div>
-    </div>
-    <div class="stats-chart-card">
-        <h3>U20 · 1.B SKL (1. del + 2. del)</h3>
-        <div class="stats-chart-sub">Points, per game</div>
-        <div class="stats-chart-avg" id="u20Avg"></div>
-        <div class="chart-container">
-            <canvas id="u20Chart" role="img" aria-label="U20 per-game points"></canvas>
-            <div class="chart-loading" id="u20Loading">Loading stats…</div>
-        </div>
-    </div>
-</div>
-<p class="chart-status" id="kzsUpdated"></p>
-<p class="chart-status" id="kzsPartialNote" hidden>Some recent games are still being added — the chart fills in automatically.</p>
+
+            <!-- Game-by-Game Stats (live from KZS) -->
+            <h2 id="season-stats" style="margin-top:3.5rem; font-family:var(--font-display); font-size:2rem; margin-bottom:0.5rem;">Season Stats</h2>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">
+                Live per-game numbers pulled from the official KZS league API.
+            </p>
+            <div class="stats-charts">
+                <div class="stats-chart-card">
+                    <h3>2. SKL – Redni del (Senior)</h3>
+                    <div class="stats-chart-sub">Points · Rebounds · Assists, per game</div>
+                    <div class="stats-chart-avg" id="seniorAvg"></div>
+                    <div class="chart-container">
+                        <canvas id="seniorChart" role="img" aria-label="Senior per-game points, rebounds and assists"></canvas>
+                        <div class="chart-loading" id="seniorLoading">Loading stats…</div>
+                    </div>
+                </div>
+                <div class="stats-chart-card">
+                    <h3>U20 · 1.B SKL (1. del + 2. del)</h3>
+                    <div class="stats-chart-sub">Points, per game</div>
+                    <div class="stats-chart-avg" id="u20Avg"></div>
+                    <div class="chart-container">
+                        <canvas id="u20Chart" role="img" aria-label="U20 per-game points"></canvas>
+                        <div class="chart-loading" id="u20Loading">Loading stats…</div>
+                    </div>
+                </div>
+            </div>
+            <p class="chart-status" id="kzsUpdated"></p>
+            <p class="chart-status" id="kzsPartialNote" hidden>Some recent games are still being added — the chart fills in automatically.</p>
+
             <!-- Highlights & Statistics -->
             <h2 id="highlights" style="margin-top:3.5rem; font-family:var(--font-display); font-size:2rem; margin-bottom:1rem;">Highlights & Statistics</h2>
             <div class="video-embed">
@@ -694,7 +708,7 @@
                 </div>
                 <div class="faq-item" tabindex="0" role="button" aria-expanded="false">
                     <div class="faq-question">Where can I see full season stats?</div>
-                    <div class="faq-answer">Use the Eurobasket, KZS (Slovenian Basketball Association), SofaScore, or Proballers links in the Highlights &amp; Statistics section above.</div>
+                    <div class="faq-answer">The live game-by-game charts in the Season Stats section above pull directly from the KZS league API. For full historical stats, use the Eurobasket, KZS, SofaScore, or Proballers links in the Highlights &amp; Statistics section.</div>
                 </div>
                 <div class="faq-item" tabindex="0" role="button" aria-expanded="false">
                     <div class="faq-question">What leagues are you currently playing in?</div>
@@ -750,7 +764,7 @@
                 YouTube
             </a>
         </div>
-        <p class="footer-note">© 2026 Pavle Radojević · Hosted on GitHub Pages · Content last updated November 7, 2026</p>
+        <p class="footer-note">© 2026 Pavle Radojević · Hosted on GitHub Pages · Content last updated December 13, 2026</p>
         <p class="footer-note" style="margin-top:0.6rem;">
             <a href="privacy.html" style="color:var(--text-muted); text-decoration:underline;">Privacy Policy</a> ·
             <a href="terms.html" style="color:var(--text-muted); text-decoration:underline;">Terms &amp; Conditions</a> ·
@@ -760,8 +774,6 @@
     </footer>
 
     <script>
-
-
         // Auto-calculate age from birthdate (08 Jan 2007)
         (function () {
             var birthDate = new Date(2007, 0, 8); // January 8, 2007
@@ -775,183 +787,211 @@
             if (ageEl) ageEl.textContent = age;
         })();
     </script>
+
+    <!-- KZS live stats charts -->
     <script>
-(function () {
-    'use strict';
+    (function () {
+        'use strict';
 
-    // ⚠️ Replace with the URL of the Worker route that calls getKzsStats
-    const KZS_STATS_URL = 'https://YOUR-KZS-WORKER.workers.dev/api/kzs-stats';
+        // ────────────────────────────────────────────────────────────────
+        // ⚠️  IMPORTANT: replace this placeholder with the URL of the
+        //     Cloudflare Worker route that returns the getKzsStats() JSON.
+        //     Example: 'https://kzs.pavle-radojevic3.workers.dev/'
+        // ────────────────────────────────────────────────────────────────
+        const KZS_STATS_URL = 'https://YOUR-KZS-WORKER.workers.dev/api/kzs-stats';
 
-    const CFG = {
-        senior: {
-            canvas: 'seniorChart', loading: 'seniorLoading', avg: 'seniorAvg',
-            series: [
-                { field: 'pts', label: 'Points',   color: '#f07b3b' },
-                { field: 'reb', label: 'Rebounds', color: '#4da6ff' },
-                { field: 'ast', label: 'Assists',  color: '#3ddc84' }
-            ]
-        },
-        u20: {
-            canvas: 'u20Chart', loading: 'u20Loading', avg: 'u20Avg',
-            series: [{ field: 'pts', label: 'Points', color: '#d4a853' }]
-        }
-    };
+        const URL_IS_PLACEHOLDER = KZS_STATS_URL.indexOf('YOUR-KZS-WORKER') !== -1;
 
-    const charts = {};
+        const CFG = {
+            senior: {
+                canvas: 'seniorChart', loading: 'seniorLoading', avg: 'seniorAvg',
+                series: [
+                    { field: 'pts', label: 'Points',   color: '#f07b3b' },
+                    { field: 'reb', label: 'Rebounds', color: '#4da6ff' },
+                    { field: 'ast', label: 'Assists',  color: '#3ddc84' }
+                ]
+            },
+            u20: {
+                canvas: 'u20Chart', loading: 'u20Loading', avg: 'u20Avg',
+                series: [{ field: 'pts', label: 'Points', color: '#d4a853' }]
+            }
+        };
 
-    const isDark     = () => document.documentElement.getAttribute('data-theme') !== 'light';
-    const tickColor  = () => isDark() ? '#a0a0b8' : '#4a4a60';
-    const gridColor  = () => isDark() ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.07)';
+        const charts = {};
 
-    function dateLabel(iso) {
-        const d = new Date(iso);
-        if (isNaN(d)) return '';
-        return d.toLocaleDateString('sl-SI', { day: 'numeric', month: 'numeric' });
-    }
+        const isDark    = () => document.documentElement.getAttribute('data-theme') !== 'light';
+        const tickColor = () => isDark() ? '#a0a0b8' : '#4a4a60';
+        const gridColor = () => isDark() ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.07)';
 
-    function avg(nums) {
-        if (!nums.length) return 0;
-        return nums.reduce((a, b) => a + b, 0) / nums.length;
-    }
-
-    function build(cfgKey, games) {
-        const cfg    = CFG[cfgKey];
-        const canvas = document.getElementById(cfg.canvas);
-        const loader = document.getElementById(cfg.loading);
-        const avgEl  = document.getElementById(cfg.avg);
-        if (!canvas) return;
-
-        if (!games || !games.length) {
-            if (loader) { loader.textContent = 'No games available yet.'; }
-            return;
-        }
-        if (loader) loader.hidden = true;
-
-        // Season averages line
-        if (avgEl) {
-            avgEl.innerHTML = cfg.series.map(s => {
-                const value = avg(games.map(g => Number(g[s.field]) || 0));
-                return `<strong>${value.toFixed(1)}</strong> ${s.label.toLowerCase()}`;
-            }).join(' &nbsp;·&nbsp; ') + ` &nbsp;·&nbsp; <span style="opacity:.7">${games.length} games</span>`;
+        function dateLabel(iso) {
+            const d = new Date(iso);
+            if (isNaN(d)) return '';
+            return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
         }
 
-        const labels   = games.map(g => dateLabel(g.date));
-        const datasets = cfg.series.map(s => ({
-            label: s.label,
-            data:  games.map(g => Number(g[s.field]) || 0),
-            borderColor: s.color,
-            backgroundColor: s.color + '22',
-            borderWidth: 2,
-            pointRadius: 2.5,
-            pointHoverRadius: 5,
-            pointBackgroundColor: s.color,
-            tension: 0.25,
-            fill: false
-        }));
+        function average(nums) {
+            if (!nums.length) return 0;
+            return nums.reduce(function (a, b) { return a + b; }, 0) / nums.length;
+        }
 
-        if (charts[cfgKey]) charts[cfgKey].destroy();
+        function setError(msg) {
+            ['seniorLoading', 'u20Loading'].forEach(function (id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.remove('chart-loading');
+                el.classList.add('chart-error');
+                el.hidden = false;
+                el.textContent = msg;
+            });
+        }
 
-        charts[cfgKey] = new Chart(canvas, {
-            type: 'line',
-            data: { labels, datasets },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                interaction: { mode: 'index', intersect: false },
-                plugins: {
-                    legend: {
-                        position: 'top',
-                        labels: { color: tickColor(), boxWidth: 12, padding: 12, usePointStyle: true }
-                    },
-                    tooltip: {
-                        callbacks: {
-                            title: items => {
-                                const g = games[items[0].dataIndex];
-                                const d = new Date(g.date);
-                                const when = isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-                                return when + (g.opp ? ' · vs ' + g.opp : '');
+        function build(cfgKey, games) {
+            const cfg    = CFG[cfgKey];
+            const canvas = document.getElementById(cfg.canvas);
+            const loader = document.getElementById(cfg.loading);
+            const avgEl  = document.getElementById(cfg.avg);
+            if (!canvas) return;
+
+            if (!games || !games.length) {
+                if (loader) {
+                    loader.classList.remove('chart-loading');
+                    loader.classList.add('chart-empty');
+                    loader.textContent = 'No games available yet.';
+                }
+                return;
+            }
+            if (loader) loader.hidden = true;
+
+            if (avgEl) {
+                avgEl.innerHTML = cfg.series.map(function (s) {
+                    const v = average(games.map(function (g) { return Number(g[s.field]) || 0; }));
+                    return '<strong>' + v.toFixed(1) + '</strong> ' + s.label.toLowerCase();
+                }).join(' &nbsp;·&nbsp; ')
+                    + ' &nbsp;·&nbsp; <span style="opacity:.7">' + games.length + ' games</span>';
+            }
+
+            const labels   = games.map(function (g) { return dateLabel(g.date); });
+            const datasets = cfg.series.map(function (s) {
+                return {
+                    label: s.label,
+                    data: games.map(function (g) { return Number(g[s.field]) || 0; }),
+                    borderColor: s.color,
+                    backgroundColor: s.color + '22',
+                    borderWidth: 2,
+                    pointRadius: 2.5,
+                    pointHoverRadius: 5,
+                    pointBackgroundColor: s.color,
+                    tension: 0.25,
+                    fill: false
+                };
+            });
+
+            if (charts[cfgKey]) charts[cfgKey].destroy();
+
+            charts[cfgKey] = new Chart(canvas, {
+                type: 'line',
+                data: { labels: labels, datasets: datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { color: tickColor(), boxWidth: 12, padding: 12, usePointStyle: true }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function (items) {
+                                    const g = games[items[0].dataIndex];
+                                    const d = new Date(g.date);
+                                    const when = isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+                                    return when + (g.opp ? ' · vs ' + g.opp : '');
+                                }
                             }
                         }
-                    }
-                },
-                scales: {
-                    x: {
-                        ticks: { color: tickColor(), maxRotation: 0, autoSkip: true, maxTicksLimit: 10 },
-                        grid: { color: gridColor() }
                     },
-                    y: {
-                        beginAtZero: true,
-                        ticks: { color: tickColor(), precision: 0 },
-                        grid: { color: gridColor() }
+                    scales: {
+                        x: {
+                            ticks: { color: tickColor(), maxRotation: 0, autoSkip: true, maxTicksLimit: 10 },
+                            grid: { color: gridColor() }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: tickColor(), precision: 0 },
+                            grid: { color: gridColor() }
+                        }
                     }
                 }
+            });
+        }
+
+        async function load() {
+            if (typeof Chart === 'undefined') {
+                console.error('[KZS] Chart.js did not load. Check that assets/chart.umd.min.js exists (~200 KB).');
+                setError('Chart library failed to load.');
+                return;
             }
-        });
-    }
 
-    async function load() {
-        if (typeof Chart === 'undefined') {
-            ['seniorLoading', 'u20Loading'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = 'Chart library failed to load.';
-            });
-            return;
-        }
+            if (URL_IS_PLACEHOLDER) {
+                console.error('[KZS] KZS_STATS_URL is still the placeholder. Set it in basketball.html.');
+                setError('Stats not configured yet (edit KZS_STATS_URL in basketball.html).');
+                return;
+            }
 
-        let data;
-        try {
-            const res = await fetch(KZS_STATS_URL, { headers: { Accept: 'application/json' } });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            data = await res.json();
-        } catch (err) {
-            console.warn('KZS stats unavailable:', err);
-            ['seniorLoading', 'u20Loading'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = 'Stats are temporarily unavailable.';
-            });
-            return;
-        }
+            let data;
+            try {
+                const res = await fetch(KZS_STATS_URL, { headers: { Accept: 'application/json' } });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                data = await res.json();
+            } catch (err) {
+                console.warn('[KZS] Stats fetch failed:', err);
+                setError('Stats are temporarily unavailable.');
+                return;
+            }
 
-        const groups = data.groups || {};
-        build('senior', (groups.senior && groups.senior.games) || []);
-        build('u20',    (groups.u20    && groups.u20.games)    || []);
+            const groups = data.groups || {};
+            build('senior', (groups.senior && groups.senior.games) || []);
+            build('u20',    (groups.u20    && groups.u20.games)    || []);
 
-        const partial = document.getElementById('kzsPartialNote');
-        if (partial) partial.hidden = !data.partial;
+            const partial = document.getElementById('kzsPartialNote');
+            if (partial) partial.hidden = !data.partial;
 
-        const upd = document.getElementById('kzsUpdated');
-        if (upd && data.updatedAt) {
-            const d = new Date(data.updatedAt);
-            if (!isNaN(d)) {
-                upd.textContent = 'Last updated ' + d.toLocaleString('en-GB',
-                    { dateStyle: 'medium', timeStyle: 'short' });
+            const upd = document.getElementById('kzsUpdated');
+            if (upd && data.updatedAt) {
+                const d = new Date(data.updatedAt);
+                if (!isNaN(d)) {
+                    upd.textContent = 'Last updated ' + d.toLocaleString('en-GB',
+                        { dateStyle: 'medium', timeStyle: 'short' });
+                }
             }
         }
-    }
 
-    // Recolour charts when the user toggles light/dark theme
-    new MutationObserver(muts => {
-        for (const m of muts) {
-            if (m.attributeName !== 'data-theme') continue;
-            Object.keys(charts).forEach(k => {
-                const c = charts[k];
-                if (!c) return;
-                c.options.plugins.legend.labels.color   = tickColor();
-                c.options.scales.x.ticks.color          = tickColor();
-                c.options.scales.y.ticks.color          = tickColor();
-                c.options.scales.x.grid.color           = gridColor();
-                c.options.scales.y.grid.color           = gridColor();
-                c.update();
-            });
+        // Recolour charts on theme toggle
+        if (window.MutationObserver) {
+            new MutationObserver(function (muts) {
+                for (let i = 0; i < muts.length; i++) {
+                    if (muts[i].attributeName !== 'data-theme') continue;
+                    Object.keys(charts).forEach(function (k) {
+                        const c = charts[k];
+                        if (!c) return;
+                        c.options.plugins.legend.labels.color = tickColor();
+                        c.options.scales.x.ticks.color = tickColor();
+                        c.options.scales.y.ticks.color = tickColor();
+                        c.options.scales.x.grid.color  = gridColor();
+                        c.options.scales.y.grid.color  = gridColor();
+                        c.update();
+                    });
+                }
+            }).observe(document.documentElement, { attributes: true });
         }
-    }).observe(document.documentElement, { attributes: true });
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', load);
-    } else {
-        load();
-    }
-})();
-</script>
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', load);
+        } else {
+            load();
+        }
+    })();
+    </script>
 </body>
 </html>
