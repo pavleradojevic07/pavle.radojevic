@@ -9,7 +9,7 @@
         { title: 'Home', url: 'index.html', desc: 'Basketball, academics, license plate atlas' },
         { title: 'Basketball', url: 'basketball.html', desc: 'Player profile, height, weight, position' },
         { title: 'Playing history', url: 'basketball.html', desc: 'KK Portoro\u017e, KK Borac Zemun, Honv\u00e9d Academy, EYBL' },
-        { title: 'Highlight video', url: 'basketball.html#highlights', desc: 'Highlights 2025/26, Eurobasket, KZS, SofaScore, Proballers' },
+        { title: 'Mid-season highlights', url: 'basketball.html#highlights', desc: 'Mid-Season Highlights 2026/27, Eurobasket, KZS, SofaScore, Proballers' },
         { title: 'Player sheet (PDF)', url: 'files/pavle-radojevic-player-sheet.pdf', desc: 'One-page profile for coaches, clubs and recruiters' },
         { title: 'Career achievements', url: 'basketball.html#achievements', desc: 'National team camp, NB II champion, tournaments' },
         { title: 'Career highs', url: 'basketball.html#career-highs', desc: 'Points, rebounds, assists, blocks' },
