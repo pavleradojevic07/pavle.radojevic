@@ -130,11 +130,49 @@
         if (consent === 'accepted') {
             runTracking();
         } else if (consent !== 'declined' && banner) {
+            // Centered decision dialog: wrap the banner's own children in a card,
+            // lock page scroll, trap focus, and require an explicit Accept or Decline.
+            var card = banner.querySelector('.ac-card');
+            if (!card) {
+                card = document.createElement('div');
+                card.className = 'ac-card';
+                card.setAttribute('role', 'dialog');
+                card.setAttribute('aria-modal', 'true');
+                card.setAttribute('aria-label', 'Analytics consent');
+                card.tabIndex = -1;
+                var actions = banner.querySelector('div');          // the button row
+                while (banner.firstChild) card.appendChild(banner.firstChild);
+                if (actions) actions.classList.add('ac-actions');
+                banner.appendChild(card);
+            }
             banner.classList.add('visible');
+            var prevOverflow = document.documentElement.style.overflow;
+            document.documentElement.style.overflow = 'hidden';
+
+            function focusables() {
+                return Array.prototype.slice.call(card.querySelectorAll('a[href], button:not([disabled])'));
+            }
+            function trap(e) {
+                if (e.key !== 'Tab') return;
+                var f = focusables();
+                if (!f.length) return;
+                var first = f[0], last = f[f.length - 1];
+                if (e.shiftKey && (document.activeElement === first || document.activeElement === card)) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+            card.addEventListener('keydown', trap);
+            setTimeout(function () { card.focus(); }, 30);
+
+            function closeDialog() {
+                banner.classList.remove('visible');
+                document.documentElement.style.overflow = prevOverflow;
+                card.removeEventListener('keydown', trap);
+            }
+
             var acceptBtn = document.getElementById('acAcceptBtn');
             var declineBtn = document.getElementById('acDeclineBtn');
-            if (acceptBtn) acceptBtn.addEventListener('click', function () { setConsentCookie('accepted'); banner.classList.remove('visible'); runTracking(); });
-            if (declineBtn) declineBtn.addEventListener('click', function () { setConsentCookie('declined'); banner.classList.remove('visible'); });
+            if (acceptBtn) acceptBtn.addEventListener('click', function () { setConsentCookie('accepted'); closeDialog(); runTracking(); });
+            if (declineBtn) declineBtn.addEventListener('click', function () { setConsentCookie('declined'); closeDialog(); });
         }
     })();
 
@@ -175,10 +213,9 @@
 
     var banner = document.getElementById('analytics-consent-banner');
     function adjustForBanner() {
-        if (!banner || !fcWrap || !backToTopBtn) return;
-        var offset = banner.classList.contains('visible') ? banner.offsetHeight + 16 : 24;
-        fcWrap.style.bottom = offset + 'px';
-        backToTopBtn.style.bottom = offset + 'px';
+        if (!fcWrap || !backToTopBtn) return;
+        fcWrap.style.bottom = '24px';
+        backToTopBtn.style.bottom = '24px';
     }
     adjustForBanner();
     if (banner && window.MutationObserver) new MutationObserver(adjustForBanner).observe(banner, { attributes: true, attributeFilter: ['class'] });
