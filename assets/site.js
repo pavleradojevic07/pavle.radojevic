@@ -125,54 +125,22 @@
             });
         }
 
-        var consent = getCookie(CONSENT_COOKIE);
-        var banner = document.getElementById('analytics-consent-banner');
-        if (consent === 'accepted') {
+                // Analytics: on by default (legitimate interest, daily-rotating anonymous hash).
+        // Legacy "declined" choices from the old consent banner are honoured by
+        // migrating them to localStorage; the legacy cookie is then cleared so it
+        // can't fight the new state. Opt out via Privacy settings in the footer.
+        (function migrateLegacyConsent() {
+            var c = getCookie(CONSENT_COOKIE);
+            if (c === 'declined') {
+                try { localStorage.setItem('analytics-opt-out', '1'); } catch (e) {}
+            }
+            if (c) {
+                document.cookie = CONSENT_COOKIE + '=; path=/; max-age=0; SameSite=Lax'
+                    + (location.protocol === 'https:' ? '; Secure' : '');
+            }
+        })();
+        if (localStorage.getItem('analytics-opt-out') !== '1') {
             runTracking();
-        } else if (consent !== 'declined' && banner) {
-            // Centered decision dialog: wrap the banner's own children in a card,
-            // lock page scroll, trap focus, and require an explicit Accept or Decline.
-            var card = banner.querySelector('.ac-card');
-            if (!card) {
-                card = document.createElement('div');
-                card.className = 'ac-card';
-                card.setAttribute('role', 'dialog');
-                card.setAttribute('aria-modal', 'true');
-                card.setAttribute('aria-label', 'Analytics consent');
-                card.tabIndex = -1;
-                var actions = banner.querySelector('div');          // the button row
-                while (banner.firstChild) card.appendChild(banner.firstChild);
-                if (actions) actions.classList.add('ac-actions');
-                banner.appendChild(card);
-            }
-            banner.classList.add('visible');
-            var prevOverflow = document.documentElement.style.overflow;
-            document.documentElement.style.overflow = 'hidden';
-
-            function focusables() {
-                return Array.prototype.slice.call(card.querySelectorAll('a[href], button:not([disabled])'));
-            }
-            function trap(e) {
-                if (e.key !== 'Tab') return;
-                var f = focusables();
-                if (!f.length) return;
-                var first = f[0], last = f[f.length - 1];
-                if (e.shiftKey && (document.activeElement === first || document.activeElement === card)) { e.preventDefault(); last.focus(); }
-                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-            }
-            card.addEventListener('keydown', trap);
-            setTimeout(function () { card.focus(); }, 30);
-
-            function closeDialog() {
-                banner.classList.remove('visible');
-                document.documentElement.style.overflow = prevOverflow;
-                card.removeEventListener('keydown', trap);
-            }
-
-            var acceptBtn = document.getElementById('acAcceptBtn');
-            var declineBtn = document.getElementById('acDeclineBtn');
-            if (acceptBtn) acceptBtn.addEventListener('click', function () { setConsentCookie('accepted'); closeDialog(); runTracking(); });
-            if (declineBtn) declineBtn.addEventListener('click', function () { setConsentCookie('declined'); closeDialog(); });
         }
     })();
 
@@ -286,8 +254,16 @@
     var cookieCancelBtn = document.getElementById('cookiePrefsCancelBtn');
     var cookieConfirmBtn = document.getElementById('cookiePrefsConfirmBtn');
     var cookieLastFocus = null;
-    function openCookieModal() {
+        function openCookieModal() {
         if (!cookieModal) return;
+        var optedOut = localStorage.getItem('analytics-opt-out') === '1';
+        var h4 = cookieModal.querySelector('h4');
+        var p = cookieModal.querySelector('p');
+        if (h4) h4.textContent = 'Privacy settings';
+        if (p) p.textContent = optedOut
+            ? 'Analytics are off for this browser. Turn them back on to help improve the site.'
+            : 'This site uses anonymous analytics (your IP is hashed fresh each day; nothing links you across visits). You can turn them off for this browser.';
+        if (cookieConfirmBtn) cookieConfirmBtn.textContent = optedOut ? 'Turn on' : 'Turn off';
         cookieLastFocus = document.activeElement;
         cookieModal.classList.add('open');
         if (cookieConfirmBtn) cookieConfirmBtn.focus();
@@ -300,8 +276,20 @@
     if (cookieCancelBtn) cookieCancelBtn.addEventListener('click', closeCookieModal);
     if (cookieModal) cookieModal.addEventListener('click', function (e) { if (e.target === cookieModal) closeCookieModal(); });
     if (cookieConfirmBtn) cookieConfirmBtn.addEventListener('click', function () {
-        ['visitorToken', 'entryTime', 'lastPage', 'utmParams'].forEach(function (k) { try { sessionStorage.removeItem(k); } catch (e) {} });
-        document.cookie = 'analytics-consent=; path=/; max-age=0; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        var optedOut = localStorage.getItem('analytics-opt-out') === '1';
+        if (optedOut) {
+            // currently off -> turn on
+            try { localStorage.removeItem('analytics-opt-out'); } catch (e) {}
+        } else {
+            // currently on -> turn off
+            try { localStorage.setItem('analytics-opt-out', '1'); } catch (e) {}
+            ['visitorToken', 'entryTime', 'lastPage', 'utmParams'].forEach(function (k) {
+                try { sessionStorage.removeItem(k); } catch (e) {}
+            });
+        }
+        // legacy consent cookie is no longer meaningful either way — clear it
+        document.cookie = 'analytics-consent=; path=/; max-age=0; SameSite=Lax'
+            + (location.protocol === 'https:' ? '; Secure' : '');
         location.reload();
     });
     window.openCookiePrefsConfirm = openCookieModal;

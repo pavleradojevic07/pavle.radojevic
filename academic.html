@@ -534,10 +534,7 @@
     return match ? match[2] : null;
   }
 
-  function setConsentCookie(value) {
-    if (value !== 'accepted') { ['visitorToken','entryTime','lastPage','utmParams'].forEach(function (k) { try { sessionStorage.removeItem(k); } catch (e) {} }); }
-    document.cookie = CONSENT_COOKIE + '=' + value + ';path=/;max-age=' + (60*60*24*365) + ';SameSite=Lax' + (location.protocol === 'https:' ? ';Secure' : '');
-  }
+
 
   function getUTMParams() {
     var params = new URLSearchParams(window.location.search);
@@ -638,64 +635,21 @@
     }
   }
 
-    // ── consent gate: centered dialog, explicit Accept or Decline ──
-  const consent = getCookie(CONSENT_COOKIE);
-  const banner = document.getElementById('analytics-consent-banner');
-
-  if (consent === 'accepted') {
-    runTracking();
-  } else if (consent !== 'declined' && banner) {
-    var card = banner.querySelector('.ac-card');
-    if (!card) {
-      card = document.createElement('div');
-      card.className = 'ac-card';
-      card.setAttribute('role', 'dialog');
-      card.setAttribute('aria-modal', 'true');
-      card.setAttribute('aria-label', 'Analytics consent');
-      card.tabIndex = -1;
-      var actions = banner.querySelector('div');
-      while (banner.firstChild) card.appendChild(banner.firstChild);
-      if (actions) actions.classList.add('ac-actions');
-      banner.appendChild(card);
+  // ── analytics: on by default (legitimate interest, daily-rotating anonymous hash) ──
+  // Migrate any legacy "declined" choice from the old consent banner to localStorage,
+  // then clear the legacy cookie so it can't fight the new state.
+  (function migrateLegacyConsent() {
+    const c = getCookie(CONSENT_COOKIE);
+    if (c === 'declined') {
+      try { localStorage.setItem('analytics-opt-out', '1'); } catch (e) {}
     }
-    banner.classList.add('visible');
-    var prevOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
-
-    var focusables = function () {
-      return Array.prototype.slice.call(card.querySelectorAll('a[href], button:not([disabled])'));
-    };
-    var trap = function (e) {
-      if (e.key !== 'Tab') return;
-      var f = focusables();
-      if (!f.length) return;
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && (document.activeElement === first || document.activeElement === card)) {
-        e.preventDefault(); last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault(); first.focus();
-      }
-    };
-    card.addEventListener('keydown', trap);
-    setTimeout(function () { card.focus(); }, 30);
-
-    var closeDialog = function () {
-      banner.classList.remove('visible');
-      document.documentElement.style.overflow = prevOverflow;
-      card.removeEventListener('keydown', trap);
-    };
-
-    const acceptBtn = document.getElementById('acAcceptBtn');
-    const declineBtn = document.getElementById('acDeclineBtn');
-    if (acceptBtn) acceptBtn.addEventListener('click', function () {
-      setConsentCookie('accepted');
-      closeDialog();
-      runTracking();
-    });
-    if (declineBtn) declineBtn.addEventListener('click', function () {
-      setConsentCookie('declined');
-      closeDialog();
-    });
+    if (c) {
+      document.cookie = CONSENT_COOKIE + '=; path=/; max-age=0; SameSite=Lax'
+        + (location.protocol === 'https:' ? '; Secure' : '');
+    }
+  })();
+  if (localStorage.getItem('analytics-opt-out') !== '1') {
+    runTracking();
   }
 })();
 </script>
@@ -1191,6 +1145,14 @@
     var cookieLastFocus = null;
     function openCookieModal() {
         if (!cookieModal) return;
+        var optedOut = localStorage.getItem('analytics-opt-out') === '1';
+        var h4 = cookieModal.querySelector('h4');
+        var p = cookieModal.querySelector('p');
+        if (h4) h4.textContent = 'Privacy settings';
+        if (p) p.textContent = optedOut
+            ? 'Analytics are off for this browser. Turn them back on to help improve the site.'
+            : 'This site uses anonymous analytics (your IP is hashed fresh each day; nothing links you across visits). You can turn them off for this browser.';
+        if (cookieConfirmBtn) cookieConfirmBtn.textContent = optedOut ? 'Turn on' : 'Turn off';
         cookieLastFocus = document.activeElement;
         cookieModal.classList.add('open');
         if (cookieConfirmBtn) cookieConfirmBtn.focus();
@@ -1203,8 +1165,20 @@
     if (cookieCancelBtn) cookieCancelBtn.addEventListener('click', closeCookieModal);
     if (cookieModal) cookieModal.addEventListener('click', function (e) { if (e.target === cookieModal) closeCookieModal(); });
     if (cookieConfirmBtn) cookieConfirmBtn.addEventListener('click', function () {
-        ['visitorToken','entryTime','lastPage','utmParams'].forEach(function (k) { try { sessionStorage.removeItem(k); } catch (e) {} });
-        document.cookie = 'analytics-consent=; path=/; max-age=0; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        var optedOut = localStorage.getItem('analytics-opt-out') === '1';
+        if (optedOut) {
+            // currently off -> turn on
+            try { localStorage.removeItem('analytics-opt-out'); } catch (e) {}
+        } else {
+            // currently on -> turn off
+            try { localStorage.setItem('analytics-opt-out', '1'); } catch (e) {}
+            ['visitorToken','entryTime','lastPage','utmParams'].forEach(function (k) {
+                try { sessionStorage.removeItem(k); } catch (e) {}
+            });
+        }
+        // legacy consent cookie is no longer meaningful either way — clear it
+        document.cookie = 'analytics-consent=; path=/; max-age=0; SameSite=Lax'
+            + (location.protocol === 'https:' ? '; Secure' : '');
         location.reload();
     });
     window.openCookiePrefsConfirm = openCookieModal;
