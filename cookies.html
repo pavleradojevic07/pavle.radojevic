@@ -165,11 +165,10 @@
     <main class="page-content" id="main-content" tabindex="-1">
         <section class="section">
             <h1 class="section-title">Cookie Policy</h1>
-            <p class="updated-note">Last updated: December 13, 2026 · Applies to pavleradojevic07.github.io/pavle.radojevic</p>
-
+<p class="updated-note">Last updated: December 21, 2026 · Applies to pavleradojevic07.github.io/pavle.radojevic</p>
             <div class="legal-content">
                 <h2>Do you need to accept anything?</h2>
-                <p>Yes for one category. The two items marked <span class="pill pill-necessary">Necessary</span> below are used no matter what, since the site can't remember your theme or your cookie choice without them. The items marked <span class="pill pill-optional">Optional</span> only run after you click <strong>Accept</strong> on the banner - if you click Decline, none of them run.</p>
+                <p>No. This site does not use a consent banner and does not ask you to accept anything before you browse. Analytics is designed not to need consent: it sets no cookies, keeps no persistent identifier in your browser, and hashes your IP address together with the current day, so visits on different days cannot be linked. The items marked <span class="pill pill-necessary">Necessary</span> below are used to remember your theme and your analytics choice. The items marked <span class="pill pill-optional">Anonymous</span> are session-only and run by default; you can turn them off for this browser at any time - see Manage your choice below.</p>
 
                 <h2>Cookies &amp; browser storage used here</h2>
                 <div class="cookie-table-wrap">
@@ -185,33 +184,34 @@
                                 <td>1 year (only set once you use the toggle)</td>
                                 <td><span class="pill pill-necessary">Necessary</span></td>
                             </tr>
-                            <tr>
-                                <td><code>analytics-consent</code></td>
-                                <td>First-party cookie</td>
-                                <td>Remembers your Accept/Decline choice for analytics</td>
-                                <td>1 year</td>
+                                                        <tr>
+                                <td><code>analytics-opt-out</code></td>
+                                <td>First-party local storage</td>
+                                <td>Remembers that you turned analytics off in this browser (only written when you click Turn off)</td>
+                                <td>Until you clear this site's storage</td>
                                 <td><span class="pill pill-necessary">Necessary</span></td>
                             </tr>
+>
                             <tr>
                                 <td><code>visitorToken</code></td>
                                 <td>First-party session storage</td>
                                 <td>Anonymous ID that groups your page views within one visit</td>
                                 <td>Cleared when you close the tab</td>
-                                <td><span class="pill pill-optional">Optional</span> - only if Accepted</td>
+                                <td><span class="pill pill-optional">Anonymous</span> - no consent needed</td>
                             </tr>
                             <tr>
                                 <td><code>utmParams</code></td>
                                 <td>First-party session storage</td>
                                 <td>Remembers campaign tags (utm_source, utm_medium, etc.) from the link you arrived from, if it had any</td>
                                 <td>Session only</td>
-                                <td><span class="pill pill-optional">Optional</span> - only if Accepted</td>
+                                <td><span class="pill pill-optional">Anonymous</span> - no consent needed</td>
                             </tr>
                             <tr>
                                 <td><code>entryTime</code> / <code>lastPage</code></td>
                                 <td>First-party session storage</td>
                                 <td>Used to calculate session length and the path you took through the site</td>
                                 <td>Session only</td>
-                                <td><span class="pill pill-optional">Optional</span> - only if Accepted</td>
+                                <td><span class="pill pill-optional">Anonymous</span> - no consent needed</td>
                             </tr>
                         </tbody>
                     </table>
@@ -228,10 +228,10 @@
 
                 <h2>Manage your choice</h2>
                 <div class="manage-box">
-                    <p>You can change your analytics preference at any time.</p>
-                    <button id="cookiePrefsBtnMain" type="button">Cookie Preferences</button>
+                    <p>Analytics is on by default. To turn it off (or back on) for this browser, use the button below. The choice is stored only in this browser's local storage and is not sent anywhere.</p>
+                    <button id="cookiePrefsBtnMain" type="button">Privacy settings</button>
                 </div>
-                <p>You can also block or delete cookies at any time through your browser's own settings - see your browser's help pages for instructions.</p>
+                <p>You can also clear cookies and site storage at any time through your browser's own settings - see your browser's help pages for instructions. Clearing the <code>analytics-opt-out</code> item turns analytics back on for this browser.</p>
 
                 <h2>More information</h2>
                 <p>For details on what analytics data is collected and why, see the <a href="privacy.html">Privacy Policy</a>.</p>
