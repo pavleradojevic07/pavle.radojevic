@@ -22,9 +22,9 @@ SITE = "https://pavleradojevic07.github.io/pavle.radojevic"
 # ───────────────────────────── DATA (edit here) ─────────────────────────────
 NAME = "Pavle Radojević"
 SUBTITLE = "Basketball player profile"
-FACTS = [("Height", "205 cm / 6'9\""), ("Weight", "101 kg / 222 lb"), ("Position", "PF / C"), ("Nationality", "Serbia"),
+FACTS = [("Height", "205 cm / 6'9\""), ("Weight", "100 kg / 220 lb"), ("Position", "PF"), ("Nationality", "Serbia"),
          ("Born", "2007")]
-PROFILE = ("A versatile forward/center with a strong international background. Known for defensive versatility, "
+PROFILE = ("A versatile forward with a strong international background. Known for defensive versatility, "
            "high basketball IQ, a strong presence in the paint, and the ability to stretch the floor with reliable "
            "outside shooting.")
 CURRENT = ("<b>KK Portorož</b>, Portorož, Slovenia &#8211; Slovenian 2. SKL (senior) and 1. B SKL (U20), 2026&#8211;present. "
@@ -53,7 +53,7 @@ EDUCATION = [
 EXTRA = "Expected university graduation: summer 2029. Winner of the Financial Mathematics Competition of the Mathematical Society of Serbia (June 2024)."
 LANGUAGES = "Serbian (native) · English (C1, IELTS 7.5) · Hungarian (B2)"
 LINKS = [
-    ("Highlights 2025/26", "https://youtu.be/clxgFeRJaLQ"),
+    ("Mid-Season Highlights 2026/27", "https://youtu.be/p1M23KQLz9k"),
     ("Eurobasket", "https://basketball.eurobasket.com/player/Pavle-Radojevic/686578"),
     ("KZS", "https://www.kzs.si/igralec/108821"),
     ("SofaScore", "https://www.sofascore.com/basketball/player/pavle-radojevic/2786761"),
