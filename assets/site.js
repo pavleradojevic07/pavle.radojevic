@@ -19,7 +19,7 @@
         { title: 'Languages', url: 'academic.html#languages', desc: 'Serbian, English, Hungarian' },
         { title: 'Activities & leadership', url: 'academic.html#activities', desc: 'GDG on Campus UP core team: events, marketing, tech support' },
         { title: 'Volunteering', url: 'academic.html#activities', desc: 'Volunteer Event Assistant, Serbian Community in Hungary' },
-{ title: 'Online course: Introduction to Generative AI', url: 'academic.html#courses', desc: 'Google Cloud Skills Boost badge' },
+        { title: 'Online course: Introduction to Generative AI', url: 'academic.html#courses', desc: 'Google Cloud Skills Boost badge' },
         { title: 'License plate atlas', url: 'plates.html', desc: 'Interactive globe and collection stats' },
         { title: 'Visitor map', url: 'visitors.html', desc: 'Visitor statistics by country' },
         { title: 'Privacy policy', url: 'privacy.html', desc: 'Data, analytics, your rights' },
