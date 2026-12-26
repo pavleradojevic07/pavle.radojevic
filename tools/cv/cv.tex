@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
-\usepackage[a4paper,top=1.5cm,bottom=1.4cm,left=2cm,right=2cm]{geometry}
+\usepackage[a4paper,top=1.0cm,bottom=0.9cm,left=2cm,right=2cm]{geometry}
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
@@ -9,27 +9,28 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 
-\newcommand{\labelw}{3.1cm}
+\newcommand{\labelw}{2.9cm}
 \newcommand{\gapw}{0.4cm}
 
 % Section heading: bold small caps with a thin rule
-\newcommand{\sect}[1]{\vspace{9pt}{\large\bfseries\scshape #1}\vspace{1pt}\hrule\vspace{5pt}}
+\newcommand{\sect}[1]{\vspace{4pt}{\large\bfseries\scshape #1}\vspace{1pt}\hrule\vspace{2pt}}
 
 % Entry: left label column (dates), right content column
 \newcommand{\entry}[2]{%
   \noindent\begin{minipage}[t]{\labelw}\raggedright\small\strut #1\end{minipage}%
   \hspace{\gapw}%
-  \begin{minipage}[t]{\dimexpr\textwidth-\labelw-\gapw\relax}\raggedright #2\end{minipage}\par\vspace{4pt}}
+  \begin{minipage}[t]{\dimexpr\textwidth-\labelw-\gapw\relax}\raggedright #2\end{minipage}\par\vspace{1.5pt}}
 
 \begin{document}
+\linespread{0.96}\selectfont
 
 % ---------- Header: name/title/contacts left, photo right ----------
 \noindent
 \begin{minipage}[t]{0.75\textwidth}
   \vspace{0pt}
-  {\Huge\bfseries Pavle Radojevi\'c}\\[6pt]
-  {\Large\bfseries Curriculum Vitae}\\[3pt]
-  {\normalsize Student of Mathematics, University of Primorska (FAMNIT)}\\[10pt]
+  {\Huge\bfseries Pavle Radojevi\'c}\\[3pt]
+  {\Large\bfseries Curriculum Vitae}\\[1pt]
+  {\normalsize Student of Mathematics, University of Primorska (FAMNIT)}\\[5pt]
   \entry{E-mail}{\href{mailto:pavle.radojevic07@gmail.com}{pavle.radojevic07@gmail.com}}
   \entry{Web}{\href{https://pavleradojevic07.github.io/pavle.radojevic/}{pavleradojevic07.github.io/pavle.radojevic}}
   \entry{LinkedIn}{\href{https://linkedin.com/in/pavle-radojevic-3677b4255/}{linkedin.com/in/pavle-radojevic-3677b4255}}
@@ -38,25 +39,22 @@
 \begin{minipage}[t]{0.21\textwidth}
   \vspace{0pt}
   \raggedleft
-  \includegraphics[width=3.3cm]{photo_cv.jpg}
+  \includegraphics[width=2.8cm]{photo_cv.jpg}
 \end{minipage}
 
 % ---------- Education ----------
 \sect{Education}
 \entry{2026--present}{\textbf{BSc studies in Mathematics} (1st year)\\
 University of Primorska, Faculty of Mathematics, Natural Sciences and Information Technologies (FAMNIT), Koper, Slovenia}
-\entry{2025--2026}{\textbf{BSc studies in Applied Mathematics} (1st year)\\
-University of Belgrade, Faculty of Mathematics, Belgrade, Serbia}
 \entry{2021--2025}{\textbf{High school diploma}, Serbian Grammar School, High School ``Nikola Tesla'', Budapest, Hungary\\
 Graduated with highest honors; Matura examination score 5.0/5.0}
 
 % ---------- Courses ----------
 \sect{Courses}
-\entry{2026--present\\{\footnotesize University of Primorska}}{%
-{\footnotesize * currently attending / not yet completed}\\[2pt]
-Analysis I (Foundations of Analysis)*; Analysis II (Infinitesimal Calculus)*; Discrete Mathematics II (Combinatorics)*; Mathematical Topics in English I*; Computer Science I (Java)*; Computer Practicum (Linux, C, Java)*; Mathematical Practicum I (\TeX/\LaTeX)*}
-\entry{2025--2026\\{\footnotesize University of Belgrade}}{%
+\entry{2025--2026\\{\footnotesize Completed at MATF, Belgrade}}{%
 Linear Algebra; Introduction to Mathematical Logic; Programming~1 (C); Programming~2 (C); Elementary Mathematics; English for Mathematical Purposes}
+\entry{2026--present\\{\footnotesize Current at FAMNIT, Koper}}{%
+Analysis I (Foundations of Analysis); Analysis II (Infinitesimal Calculus); Discrete Mathematics II (Combinatorics); Mathematical Topics in English I; Computer Science I (Java); Computer Practicum (Linux, C, Java); Mathematical Practicum I (\TeX/\LaTeX)}
 
 % ---------- Online Courses ----------
 \sect{Online Courses \& Certifications}
@@ -65,37 +63,33 @@ Linear Algebra; Introduction to Mathematical Logic; Programming~1 (C); Programmi
 \entry{Dec 2026}{\textbf{AI Foundations}, OpenAI (expires Jun 2027)\\
 \href{https://oaiacademy.credential.net/0238bd0b-2f38-49ca-a2d6-1f352b9b2daf\#acc.BmwqC8Oa}{Credential ID 205251024}}
 
-% ---------- Awards ----------
-\sect{Awards and Achievements}
+% ---------- Awards and Projects ----------
+\sect{Awards and Projects}
 \entry{June 2024}{\textbf{Winner}, Financial Mathematics Competition, Mathematical Society of Serbia\\
-Research project: \emph{Fleet procurement risk management in the aviation industry using financial mathematics}}
-
-% ---------- Projects ----------
-\sect{Selected Projects}
-\entry{2024}{\textbf{Fleet procurement risk management in the aviation industry using financial mathematics.}\\
-Research project for the Financial Mathematics Competition, Mathematical Society of Serbia (winner).}
+Project: \href{https://pavleradojevic07.github.io/pavle.radojevic/files/fleet-procurement-risk.pdf}{\textbf{Fleet procurement risk management in the aviation industry using financial mathematics}}}
 
 % ---------- Activities ----------
 \sect{Activities and Leadership}
-\entry{2026--present}{\textbf{Core Team Member}, GDG on Campus University of Primorska, Koper\\
+\entry{Oct 2026--present}{\textbf{Core Team Member}, \href{https://gdg.community.dev/gdg-on-campus-university-of-primorska-koper-slovenia/}{GDG on Campus University of Primorska}, Koper\\
 Student developer community: co-organise events and workshops; manage marketing and promotion; provide technical support; foster community building and engagement.}
-\entry{2021--2025}{\textbf{Volunteer Event Assistant}, Serbian Community in Hungary\\
-During my secondary education, I assisted in organising sports events, mathematics and history competitions, student orientation days for incoming students, and various cultural and religious activities in cooperation with the Serbian Orthodox Church in Budapest. These experiences strengthened my organisational, communication, and teamwork skills.}
+\entry{Sep 2021--Jun 2025}{\textbf{Event Assistant}, \href{https://nikola-tesla.hu/}{Self-Government of Serbs in Hungary}\\
+During my secondary education, I assisted in organizing sports events, mathematics and history competitions, student orientation days for incoming students, and various cultural and religious activities in cooperation with the Serbian Orthodox Church in Budapest.}
 
 % ---------- Skills ----------
 \sect{Skills}
-\entry{Mathematics}{Mathematical analysis, linear algebra, mathematical logic}
-\entry{Programming}{Java, C}
-\entry{Interpersonal}{Teamwork, team leadership, problem solving}
+\entry{Mathematics}{Mathematical analysis, linear algebra, mathematical logic (see Courses)}
+\entry{Programming}{C, Java (Programming 1--2, Computer Science I)}
+\entry{Tools}{Linux (Computer Practicum)}
+\entry{Interpersonal}{Teamwork, team leadership, problem solving (GDG core team; event volunteering)}
 \entry{Languages}{Serbian (native); English (C1, IELTS 7.5); Hungarian (B2)}
 
-% ---------- Hobbies ----------
-\sect{Hobbies}
-\entry{Basketball}{Professional player (power forward). Currently with KK Portoro\v{z}, Slovenia (2. SKL senior and 1. B SKL U20); previously Honv\'ed Academy, Budapest (Hungarian NB II champion 2023/24) and KK Borac Zemun, Belgrade. Selected for the Serbian national team training camp (Top 40) in 2021.}
+% ---------- Additional Information ----------
+\sect{Additional Information}
+\entry{Basketball}{Professional player (power forward). Full playing history, highlights and career stats: \href{https://pavleradojevic07.github.io/pavle.radojevic/basketball.html}{basketball page on my website}.}
 \entry{Aviation}{Following aviation news, airlines and aircraft developments.}
-\entry{License plates}{Collecting car license plates from different countries (Atlas page on my personal website).}
+\entry{License plates}{Collecting car license plates from different countries (\href{https://pavleradojevic07.github.io/pavle.radojevic/plates.html}{Atlas page on my website}).}
 
-\vspace{8pt}
+\vspace{2pt}
 \hfill{\footnotesize Updated: December 2026}
 
 \end{document}

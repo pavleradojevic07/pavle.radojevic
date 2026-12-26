@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.24)  24 DEC 2026 15:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.24)  26 DEC 2026 19:50
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -271,14 +271,14 @@ LaTeX Font Info:    ... okay on input line 24.
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: 
 * h-part:(L,W,R)=(56.9055pt, 483.69687pt, 56.9055pt)
-* v-part:(T,H,B)=(42.67912pt, 762.53404pt, 39.83368pt)
+* v-part:(T,H,B)=(28.45274pt, 790.9868pt, 25.6073pt)
 * \paperwidth=597.50787pt
 * \paperheight=845.04684pt
 * \textwidth=483.69687pt
-* \textheight=762.53404pt
+* \textheight=790.9868pt
 * \oddsidemargin=-15.36449pt
 * \evensidemargin=-15.36449pt
-* \topmargin=-66.59087pt
+* \topmargin=-80.81725pt
 * \headheight=12.0pt
 * \headsep=25.0pt
 * \topskip=11.0pt
@@ -348,12 +348,12 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 <photo_cv.jpg, id=7, 602.25pt x 803.0pt>
 File: photo_cv.jpg Graphic file (type jpg)
 <use photo_cv.jpg>
-Package pdftex.def Info: photo_cv.jpg  used on input line 41.
-(pdftex.def)             Requested size: 93.89418pt x 125.18663pt.
+Package pdftex.def Info: photo_cv.jpg  used on input line 42.
+(pdftex.def)             Requested size: 79.6678pt x 106.21933pt.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/sc' undefined
-(Font)              using `OT1/cmr/bx/n' instead on input line 45.
+(Font)              using `OT1/cmr/bx/n' instead on input line 46.
 
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <10.95> on input line 57.
@@ -364,7 +364,7 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./photo_cv.jpg>]
-[2] (./cv.aux)
+(./cv.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -377,23 +377,22 @@ Package rerunfilecheck Info: File `cv.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 10761 strings out of 476182
- 169629 string characters out of 5795594
- 1938975 words of memory out of 5000000
- 32616 multiletter control sequences out of 15000+600000
- 565433 words of font info for 82 fonts, out of 8000000 for 9000
+ 10755 strings out of 476182
+ 169539 string characters out of 5795594
+ 1943975 words of memory out of 5000000
+ 32612 multiletter control sequences out of 15000+600000
+ 564973 words of font info for 81 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,6n,79p,999b,438s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,6n,79p,999b,437s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf
--dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fo
-nts/type1/public/amsfonts/cm/cmti10.pfb>
-Output written on cv.pdf (2 pages, 184502 bytes).
+-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb>
+Output written on cv.pdf (1 page, 169350 bytes).
 PDF statistics:
- 53 PDF objects out of 1000 (max. 8388607)
+ 50 PDF objects out of 1000 (max. 8388607)
  35 compressed objects within 1 object stream
- 3 named destinations out of 1000 (max. 500000)
- 28678 words of extra memory for PDF output out of 29859 (max. 10000000)
+ 2 named destinations out of 1000 (max. 500000)
+ 26630 words of extra memory for PDF output out of 29859 (max. 10000000)
 
